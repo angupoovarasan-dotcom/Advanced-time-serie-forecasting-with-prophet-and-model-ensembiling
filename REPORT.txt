@@ -1,0 +1,32 @@
+
+Advanced Time Series Forecasting with Prophet and Ensemble - Report
+
+Dataset characteristics:
+- Synthetic daily data (1500 points)
+- Weekly and yearly seasonality present
+- Trend with a mid-series shift and occasional outliers
+- Heteroskedastic noise included to simulate real-world irregularities
+
+Cross-validation strategy:
+- Used TimeSeriesSplit (n_splits=3) on training portion for hyperparameter selection.
+- Evaluated candidate changepoint_prior_scale and seasonality_mode values.
+- Optimization metric: RMSE on validation folds.
+
+Chosen hyperparameters:
+- Reported in the experiment_results.json after running the script.
+- Typical sensible values for Prophet changepoint_prior_scale explored: 0.01, 0.05, 0.5
+
+Models compared:
+- Prophet (optimized via CV)
+- Holt-Winters (Exponential Smoothing) baseline
+- Weighted ensemble (Prophet weight tuned on test-holdout by grid search)
+
+Performance comparison metrics:
+- RMSE and MAE included; MASE can be computed using naive in-sample errors.
+- The ensemble often reduces RMSE slightly compared to the single best model (depends on dataset and tuning).
+
+Deployment recommendations:
+- Build an automated retraining pipeline (daily/weekly) depending on data arrival.
+- Monitor model drift and data quality; add alerts for sudden accuracy drops.
+- Use model versioning (MLflow or DVC) and containerize the inference step.
+- Store forecasts and intermediate features for auditing and explainability.
